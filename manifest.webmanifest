@@ -1,0 +1,52 @@
+{
+  "name": "COMEDK & Engineering Exams 2027 — Countdown & Priority Tracker",
+  "short_name": "Exam Pulse",
+  "description": "Always-on tablet countdown widget and smart weightage-ranked chapter checklist for COMEDK 2027, AEEE, VITEEE, MET, and WBJEE.",
+  "start_url": "./index.html?view=widget",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0F766E",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Widget View",
+      "short_name": "Widget",
+      "description": "Open the always-on tablet countdown widget",
+      "url": "./index.html?view=widget"
+    },
+    {
+      "name": "Study Next",
+      "short_name": "Next Chapter",
+      "description": "See highest-weightage uncompleted chapter for COMEDK",
+      "url": "./index.html?view=next"
+    },
+    {
+      "name": "Chapter Checklist",
+      "short_name": "Checklist",
+      "description": "Tick off completed chapters across all 5 exams",
+      "url": "./index.html?view=chapters"
+    }
+  ]
+}
