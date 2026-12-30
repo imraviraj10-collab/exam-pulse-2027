@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'exam_pulse_2027_state_v1';
+  const STORAGE_KEY = 'rankforge_2027_state_v1';
+  const LEGACY_STORAGE_KEY = 'exam_pulse_2027_state_v1';
   const DATA = window.EXAM_DATA;
 
   const defaultState = {
@@ -25,7 +26,7 @@
     nextSubject: 'All',
     nextSort: 'weight',  // 'weight' | 'guaranteed' | 'roi'
     patternSubject: 'All',
-    guidePlatform: 'ipad'
+    guidePlatform: 'android'
   };
 
   let state = loadState();
@@ -43,7 +44,7 @@
   // ================= Persistence =================
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return { ...defaultState };
       const parsed = JSON.parse(raw);
       const customDates = { ...(parsed.customDates || {}) };
@@ -1340,25 +1341,36 @@ const exams = [
 ];
 const daysLeft = (d) => Math.max(0, Math.ceil((new Date(d + "T09:00:00") - new Date()) / 86400000));
 let w = new ListWidget();
-w.backgroundColor = new Color("#17191E");
+w.backgroundColor = new Color("#1A1411");
 w.setPadding(14, 16, 14, 16);
 w.url = APP_URL;
-let title = w.addText("COMEDK 2027");
-title.font = Font.boldSystemFont(11);
-title.textColor = new Color("#2DD4BF");
+let title = w.addText("COMEDK 2027 · RANKFORGE");
+title.font = Font.boldSystemFont(10);
+title.textColor = new Color("#E06D43");
 let num = w.addText(daysLeft(exams[0].date) + "");
 num.font = Font.boldMonospacedSystemFont(40);
-num.textColor = Color.white();
+num.textColor = new Color("#F7EFE6");
 let sub = w.addText("days left • Tap to tick");
 sub.font = Font.systemFont(11);
-sub.textColor = new Color("#B4B7C0");
+sub.textColor = new Color("#CBBBA9");
 w.addSpacer(8);
 let row = w.addText("AEEE " + daysLeft(exams[1].date) + "d  •  VITEEE " + daysLeft(exams[2].date) + "d");
 row.font = Font.mediumMonospacedSystemFont(10);
-row.textColor = new Color("#848894");
+row.textColor = new Color("#968475");
 if (config.runsInWidget) Script.setWidget(w);
 else await w.presentSmall();
 Script.complete();`;
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `rankforge-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Backup downloaded');
   }
 
   function openSetupModal() {
@@ -1366,6 +1378,21 @@ Script.complete();`;
     const body = document.getElementById('setupModalBody');
 
     const guides = {
+      android: `
+        <div class="apk-download-card">
+          <div>
+            <strong>RankForge Widget APK</strong>
+            <p class="apk-meta">Native Android home screen widget (Hero 4&times;2 &amp; Compact 2&times;2) &middot; Zero permissions</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="./downloads/RankForgeWidget.apk" download="RankForgeWidget.apk">Download .apk ↓</a>
+        </div>
+        <ol>
+          <li>Tap <strong>Download .apk</strong> above and install <strong>RankForge</strong> on your Android phone or tablet (allow unknown sources once if prompted).</li>
+          <li>Long-press an empty spot on your home screen → <strong>Widgets</strong> → find <strong>RankForge</strong>.</li>
+          <li>Drag either the <strong>Hero (4&times;2)</strong> or <strong>Compact (2&times;2)</strong> live countdown widget onto your screen!</li>
+          <li>Want the full tracker as an app icon? In Chrome tap <strong>⋮ Menu → Install app / Add to Home screen</strong>.</li>
+        </ol>
+      `,
       ipad: `
         <ol>
           <li>Open your deployed site URL in <strong>Safari</strong> on iPad.</li>
@@ -1376,32 +1403,24 @@ Script.complete();`;
         <pre class="code-snippet" id="scriptableCode">${escapeHtml(getScriptableSnippet())}</pre>
         <button class="btn btn-secondary btn-sm" id="copyScriptableBtn">Copy iPad Widget Script</button>
       `,
-      android: `
-        <ol>
-          <li>Open your deployed site URL in <strong>Chrome</strong> (or Samsung Internet) on your tablet.</li>
-          <li>Tap the <strong>⋮ Menu</strong> → select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
-          <li>Tap the icon anytime to open directly in fullscreen standalone mode (works offline!).</li>
-          <li>For an always-on <strong>desk widget</strong>, launch Exam Pulse in <strong>Desk Stand Mode</strong> + <strong>Keep Awake</strong>, or pin it via a Web/URL widget app (like <em>KWGT</em> or <em>Web Alert / Hermit</em>).</li>
-        </ol>
-      `,
       deploy: `
         <ol>
-          <li>To use the widget from your tablet (outside this computer), upload the <code>exam-command-center</code> folder to <strong>Netlify Drop</strong> (app.netlify.com/drop) or <strong>GitHub Pages</strong> — takes 30 seconds and gives you a permanent HTTPS link!</li>
-          <li>Once opened on your tablet, bookmarking/installing stores all ticked chapters locally on your tablet (no login needed).</li>
-          <li>Use <strong>Export Backup</strong> below anytime to move progress between devices.</li>
+          <li>RankForge is already hosted on GitHub Pages — open <strong>imraviraj10-collab.github.io/exam-pulse-2027</strong> on any phone or tablet.</li>
+          <li>Bookmarking or installing stores all ticked chapters locally on each device (no login needed).</li>
+          <li>Use <strong>Export JSON Backup</strong> below anytime to move progress between your phone, tablet, and laptop.</li>
         </ol>
       `
     };
 
     body.innerHTML = `
       <div class="settings-group">
-        <h3>1. Keep It on Your Tablet Home Screen</h3>
+        <h3>1. Put RankForge on Your Phone / Tablet</h3>
         <div class="guide-tabs">
+          <button class="pill-btn ${state.guidePlatform === 'android' ? 'is-active' : ''}" data-guide="android">Android Widget</button>
           <button class="pill-btn ${state.guidePlatform === 'ipad' ? 'is-active' : ''}" data-guide="ipad">iPadOS</button>
-          <button class="pill-btn ${state.guidePlatform === 'android' ? 'is-active' : ''}" data-guide="android">Android Tablet</button>
-          <button class="pill-btn ${state.guidePlatform === 'deploy' ? 'is-active' : ''}" data-guide="deploy">Free Hosting</button>
+          <button class="pill-btn ${state.guidePlatform === 'deploy' ? 'is-active' : ''}" data-guide="deploy">Hosting &amp; Sync</button>
         </div>
-        <div class="guide-box">${guides[state.guidePlatform]}</div>
+        <div class="guide-box">${guides[state.guidePlatform] || guides.android}</div>
       </div>
 
       <div class="settings-group">
@@ -1462,16 +1481,7 @@ Script.complete();`;
       });
     });
 
-    document.getElementById('exportBackupBtn')?.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `exam-pulse-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      toast('Backup downloaded');
-    });
+    document.getElementById('exportBackupBtn')?.addEventListener('click', exportBackup);
 
     document.getElementById('importBackupInput')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
@@ -1661,6 +1671,8 @@ Script.complete();`;
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
     });
     document.getElementById('openSetupBtn')?.addEventListener('click', openSetupModal);
+    document.getElementById('footerSetupBtn')?.addEventListener('click', openSetupModal);
+    document.getElementById('footerBackupBtn')?.addEventListener('click', exportBackup);
     document.getElementById('closeSetupBtn')?.addEventListener('click', closeSetupModal);
     document.getElementById('setupModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'setupModal') closeSetupModal();

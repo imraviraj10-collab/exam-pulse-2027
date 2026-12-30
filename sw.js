@@ -1,4 +1,4 @@
-const CACHE_NAME = 'exam-pulse-v4';
+const CACHE_NAME = 'rankforge-v5';
 const ASSETS = [
   './',
   './index.html',
