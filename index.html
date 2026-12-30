@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Exam Pulse 2027 — COMEDK &amp; Engineering Entrance Tracker</title>
-  <meta name="description" content="Always-on tablet countdown widget and smart weightage-ranked chapter checklist for COMEDK UGET 2027, AEEE, MET, VITEEE, and WBJEE." />
+  <meta name="description" content="Always-on tablet countdown widget and smart weightage-ranked chapter checklist for COMEDK UGET 2027, AEEE, VITEEE, and WBJEE." />
 
   <!-- PWA / Tablet Home Screen -->
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -189,6 +189,25 @@
           <button type="submit" class="btn btn-primary">Add Chapter</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Pick Chapters for Weekly List Modal -->
+  <div class="modal-backdrop" id="weeklyPickerModal" hidden>
+    <div class="modal-sheet modal-compact" role="dialog" aria-modal="true" aria-labelledby="weeklyPickerTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="weeklyPickerTitle">Add Syllabus Chapters to Week</h2>
+          <p class="modal-subtitle">Tap chapters to add them to your weekly tick list. Progress syncs automatically.</p>
+        </div>
+        <button class="icon-btn" id="closeWeeklyPickerBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="weeklyPickerBody"></div>
     </div>
   </div>
 

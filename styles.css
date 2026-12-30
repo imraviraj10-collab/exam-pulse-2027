@@ -526,7 +526,9 @@ button {
 }
 
 .hero-widget {
-  background: var(--surface);
+  background:
+    radial-gradient(640px 260px at 8% -10%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 65%),
+    var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -546,7 +548,7 @@ button {
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--done));
 }
 
 .hero-kicker {
@@ -701,7 +703,7 @@ button {
 
 .exam-tiles-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -709,18 +711,18 @@ button {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: 20px;
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .exam-tile:hover {
   transform: translateY(-2px);
-  border-color: var(--border-strong);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   box-shadow: var(--shadow-md);
 }
 
@@ -732,7 +734,7 @@ button {
 }
 
 .exam-tile-name {
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 800;
   letter-spacing: -0.015em;
 }
@@ -750,7 +752,7 @@ button {
 
 .exam-tile-num {
   font-family: var(--font-mono);
-  font-size: 2.15rem;
+  font-size: 2.3rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -765,7 +767,7 @@ button {
 .exam-tile-footer {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .exam-tile-date {
@@ -788,16 +790,19 @@ button {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 15px 18px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   cursor: pointer;
-  transition: border-color 0.14s ease;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
 }
 
 .subj-mini-card:hover {
   border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 .subj-mini-top {
@@ -1581,10 +1586,386 @@ body.is-desk-mode .countdown-big {
   font-size: 0.92rem;
 }
 
+/* ================= Weekly Chapter Tick List Widget ================= */
+.weekly-widget-card {
+  margin-top: 18px;
+  background:
+    radial-gradient(520px 180px at 96% 0%, color-mix(in srgb, var(--done) 8%, transparent), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.weekly-widget-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--done), var(--accent));
+}
+
+.weekly-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.weekly-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.weekly-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.weekly-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.weekly-title-input {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  font-size: 0.98rem;
+  font-weight: 700;
+  min-width: 210px;
+  max-width: 340px;
+  outline: none;
+}
+
+.weekly-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.weekly-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weekly-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.weekly-progress-wrap .progress-track {
+  height: 8px;
+  flex: 1;
+}
+
+.weekly-progress-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--done);
+  background: var(--done-soft);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.weekly-edit-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  border: 1px dashed var(--border-strong);
+}
+
+.weekly-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.weekly-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 136px 118px auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+}
+
+.weekly-input,
+.weekly-select {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.85rem;
+  outline: none;
+  min-width: 0;
+}
+
+.weekly-input:focus,
+.weekly-select:focus {
+  border-color: var(--accent);
+}
+
+.weekly-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weekly-item {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px 8px 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+  min-width: 0;
+}
+
+.weekly-item:hover {
+  border-color: var(--border-strong);
+}
+
+.weekly-item.is-done {
+  opacity: 0.78;
+}
+
+.weekly-item.is-done .weekly-item-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.weekly-item.is-editing {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border-color: var(--accent);
+  padding: 10px;
+}
+
+.weekly-item-check {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.weekly-item-check .check-box {
+  width: 20px;
+  height: 20px;
+}
+
+.weekly-item-check:hover .check-box {
+  border-color: var(--done);
+}
+
+.weekly-item-check.is-checked .check-box {
+  background: var(--done);
+  border-color: var(--done);
+}
+
+.weekly-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.weekly-item-text {
+  font-size: 0.89rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.weekly-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.weekly-note-pill {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.badge-subj-General {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.weekly-sync-dot {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.weekly-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.weekly-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.weekly-icon-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
+.weekly-icon-btn.is-danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.weekly-inline-editor {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px 115px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.weekly-editor-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.weekly-empty {
+  text-align: center;
+  padding: 20px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Weekly Picker Modal List */
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.picker-row {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-tint);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.picker-row:hover {
+  border-color: var(--accent);
+}
+
+.picker-row.is-added {
+  border-color: var(--done);
+  background: var(--done-soft);
+}
+
+.picker-row-left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.picker-row-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.picker-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.picker-toggle-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.picker-row.is-added .picker-toggle-tag {
+  background: var(--done);
+  border-color: var(--done);
+  color: #FFFFFF;
+}
+
 /* ================= Responsive Breakpoints ================= */
 @media (max-width: 920px) {
   .exam-tiles-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .hero-widget {
     grid-template-columns: 1fr;
@@ -1596,6 +1977,22 @@ body.is-desk-mode .countdown-big {
     flex-direction: row;
     flex-wrap: wrap;
     min-width: 0;
+  }
+  .weekly-list {
+    grid-template-columns: 1fr;
+  }
+  .weekly-add-form,
+  .weekly-inline-editor {
+    grid-template-columns: 1fr 1fr;
+  }
+  .weekly-add-form > input:first-child,
+  .weekly-inline-editor > input:first-child {
+    grid-column: 1 / -1;
+  }
+  .weekly-add-form > button,
+  .weekly-inline-editor > .weekly-editor-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
   }
 }
 
@@ -1610,6 +2007,7 @@ body.is-desk-mode .countdown-big {
   .main-container {
     padding-bottom: calc(var(--bottom-nav-h) + 32px + env(safe-area-inset-bottom));
   }
+  .exam-tiles-grid,
   .subject-strip,
   .trends-grid,
   .patterns-grid {

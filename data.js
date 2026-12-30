@@ -2,11 +2,11 @@
  * Exam Pulse 2027 — Verified Exam Dates, Syllabi & COMEDK Priority Data
  * COMEDK UGET chapter weights, guaranteed slots, repeating topics, and trends
  * are transcribed directly from the user's 10 analysis slides (2023–2026 papers).
- * Secondary exams (AEEE, VITEEE, MET, WBJEE) reflect official 2027 cycle details.
+ * Secondary exams (AEEE, VITEEE, WBJEE) reflect official 2027 cycle details.
  */
 
 window.EXAM_DATA = {
-  version: "2027.1",
+  version: "2027.2",
   exams: [
     {
       id: "comedk",
@@ -52,28 +52,6 @@ window.EXAM_DATA = {
       ],
       strategyNote: "Maths alone carries 40% of marks (120/300). Added Quantitative Aptitude (10 Qs) & English (5 Qs) are quick high-ROI additions.",
       officialUrl: "https://aeee.amrita.edu/"
-    },
-    {
-      id: "met",
-      name: "MET 2027",
-      shortName: "MET",
-      subtitle: "Manipal (Phase 1)",
-      isPrimary: false,
-      date: "2027-04-18",
-      dateNote: "Expected mid-April 2027 (Phase 2 in May)",
-      isConfirmed: false,
-      mode: "CBT · 2 hrs",
-      totalQuestions: 60,
-      totalMarks: 240,
-      marking: "+4 / −1 MCQ (0 on NAT)",
-      sections: [
-        { subject: "Mathematics", questions: 20, marks: 80 },
-        { subject: "Physics", questions: 15, marks: 60 },
-        { subject: "Chemistry", questions: 15, marks: 60 },
-        { subject: "English", questions: 10, marks: 40 }
-      ],
-      strategyNote: "45 MCQs + 15 NAT questions. English is 10 pure MCQs (40 marks = 16.7%). NAT items carry zero negative marking.",
-      officialUrl: "https://www.manipal.edu/admissions/entrance-exams"
     },
     {
       id: "viteee",
@@ -147,7 +125,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "7 in all 2025–26 shifts",
       repeats: "Superposition, Gauss flux, dipole, capacitors",
       estHours: 6,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "High weightage" }
     },
     {
@@ -160,7 +138,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Galvanometer shunt, R vs T, cells, power",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Physics chapter" }
     },
     {
@@ -174,7 +152,7 @@ window.EXAM_DATA = {
       repeats: "Bohr orbits, nuclear radius, binding energy",
       warning: "Half-life law not asked since 2023",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-ray-optics",
@@ -186,7 +164,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Microscope / telescope, lens power, TIR, prism",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "High weightage" }
     },
     {
@@ -200,7 +178,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Exactly 4 every shift",
       repeats: "Degrees of freedom, rms speed, process graphs",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Physics chapter" }
     },
     {
@@ -213,7 +191,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Biot-Savart, qvB radius, parallel wires",
       estHours: 4,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Physics chapter" }
     },
     {
@@ -227,7 +205,7 @@ window.EXAM_DATA = {
       repeats: "Single slit every paper, YDSE fringe width",
       warning: "Polarisation not asked since 2023",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-ac",
@@ -239,7 +217,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Transformer, LCR resonance, average power",
       estHours: 2.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-semiconductors",
@@ -253,7 +231,7 @@ window.EXAM_DATA = {
       repeats: "Band gap vs wavelength, Zener, diode circuits",
       warning: "Logic gates not asked since 2023",
       estHours: 2.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
 
     // ======================== PHYSICS — TIER 2 ========================
@@ -267,7 +245,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Projectile ratios, graphs, resultant",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-rotation-com",
@@ -279,7 +257,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Angular momentum, torque, COM",
       estHours: 5.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-dual-nature",
@@ -291,7 +269,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Stopping potential graph, de Broglie",
       estHours: 2,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-gravitation",
@@ -304,7 +282,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Guaranteed: 2 every shift",
       repeats: "Escape velocity, g vs height, Kepler",
       estHours: 2,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-emi",
@@ -316,7 +294,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Rotating coil emf, mutual inductance",
       estHours: 2.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-magnetism-matter",
@@ -328,7 +306,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Dia / para / ferro, bar magnet",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
 
     // ======================== PHYSICS — FORMULA SHEET ONLY (0–1 Q each) ========================
@@ -342,7 +320,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "One formula sheet: dimensional analysis, errors",
       estHours: 1,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-lom",
@@ -354,7 +332,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "One formula sheet: friction, pulley, impulse",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-wep",
@@ -366,7 +344,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "One formula sheet: work-energy theorem, collisions",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-solids",
@@ -378,7 +356,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "One formula sheet: Young's modulus, stress-strain",
       estHours: 0.8,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-fluids",
@@ -390,7 +368,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "One formula sheet: Bernoulli, viscosity, surface tension",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-oscillations",
@@ -402,7 +380,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "One formula sheet: pendulum, spring period, phase",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "phy-waves",
@@ -414,7 +392,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "One formula sheet: organ pipes, beats, Doppler",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Higher weightage in WBJEE" }
     },
     {
@@ -427,7 +405,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "One formula sheet: spectrum order, E/B = c",
       estHours: 0.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
 
     // ======================== PHYSICS — SKIP ========================
@@ -457,7 +435,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Guaranteed: 5 every shift",
       repeats: "Nernst, Faraday, Kohlrausch, cell constant",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-kinetics",
@@ -470,7 +448,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Guaranteed: 5 every shift",
       repeats: "Arrhenius, half-life (1st / 0 order), rate law",
       estHours: 4,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Chemistry chapter" }
     },
     {
@@ -484,7 +462,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Guaranteed: 4–5 every shift",
       repeats: "van't Hoff factor, Raoult, azeotropes, Henry",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-aldehydes",
@@ -496,7 +474,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Aldol, Cannizzaro, Tollens, iodoform, HVZ",
       estHours: 5.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-hydrocarbons",
@@ -508,7 +486,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Ozonolysis, Huckel rule, peroxide effect",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-alcohols",
@@ -520,7 +498,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Phenol acidity, Williamson, Lucas, Kolbe",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-thermo",
@@ -533,7 +511,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "3 every year",
       repeats: "Hess law, ΔH vs ΔU, bond enthalpy, ΔG sign",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-bonding",
@@ -545,7 +523,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "MOT bond order, VSEPR, dipole moment",
       estHours: 4,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Chemistry chapter" }
     },
     {
@@ -558,7 +536,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Spin-only moment, lanthanoids, Cr / Mn",
       estHours: 3,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Chemistry chapter" }
     },
     {
@@ -571,7 +549,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Naming, carbocation stability, isomer count",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Chemistry chapter" }
     },
 
@@ -586,7 +564,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "CFT / CFSE, VBT, isomerism, AgCl test",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-amines",
@@ -598,7 +576,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Carbylamine, Hinsberg, Hofmann, diazonium",
       estHours: 3,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-biomolecules",
@@ -610,7 +588,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Vitamins, glucose reactions, proteins",
       estHours: 2,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-atom",
@@ -622,7 +600,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Bohr ratios, Rydberg, quantum numbers",
       estHours: 2.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-equilibrium",
@@ -634,7 +612,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Buffer pH, Ksp, Kc / Kp, Le Chatelier",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-haloalkanes",
@@ -646,7 +624,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "SN1 / SN2, Saytzeff, name reactions",
       estHours: 3,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
 
     // ======================== CHEMISTRY — LOW (0–2 Q, learn inside other chapters) ========================
@@ -660,7 +638,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Do inside other chapters — trends, IE, electronegativity",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-basic-concepts",
@@ -672,7 +650,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Do inside other chapters — stoichiometry, molarity",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "chem-redox",
@@ -684,7 +662,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Do inside Electrochemistry — oxidation state, balancing",
       estHours: 1,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
 
     // ======================== CHEMISTRY — ZERO SINCE 2024 ========================
@@ -787,7 +765,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Continuity constants of piecewise f(x), L'Hôpital, limits",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Maths chapter" }
     },
     {
@@ -801,7 +779,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Guaranteed: 5 every shift",
       repeats: "Adjoint, inverse, rank, system of equations, properties",
       estHours: 4,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Maths chapter", viteee: "Core Unit 1" }
     },
     {
@@ -815,7 +793,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Exactly 5 every shift",
       repeats: "Bayes theorem (bags, cards, guessing), conditional prob.",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Maths chapter" }
     },
     {
@@ -830,7 +808,7 @@ window.EXAM_DATA = {
       trendLabel: "Rising: 3 (2023) → 5.7 (2025) Q/paper",
       repeats: "Maxima / minima word problems, increasing/decreasing",
       estHours: 4.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-integrals",
@@ -842,7 +820,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Symmetric-limit definite integrals, King's property, parts",
       estHours: 6.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-diff-eq",
@@ -855,7 +833,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Exactly 4 every shift",
       repeats: "Order & degree (8 of 46 DE Qs), linear DE, separable",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-sets-rel-func",
@@ -867,7 +845,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Number of relations / subsets, domain, range, bijective",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-3d",
@@ -880,7 +858,7 @@ window.EXAM_DATA = {
       guaranteedLabel: "Exactly 3 every shift",
       repeats: "Angle between two lines in 3D, shortest distance, DRs/DCs",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Maths chapter" }
     },
     {
@@ -893,7 +871,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Distance formula, slope, angle, concurrency, image",
       estHours: 3,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-trig",
@@ -905,7 +883,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Identities, multiple angles, equations, range",
       estHours: 3,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-itf",
@@ -917,7 +895,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Principal values of inverse trig, identities",
       estHours: 2,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
 
     // ======================== MATHS — SECOND TIER ========================
@@ -931,7 +909,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Dot / cross, projection, triple product",
       estHours: 2.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Top 5 Maths chapter" }
     },
     {
@@ -944,7 +922,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Word arrangements, dictionary rank",
       estHours: 3,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "High weightage Algebra" }
     },
     {
@@ -957,7 +935,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "GP term / sum, AM-GM, infinite GP",
       estHours: 2.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "High weightage Algebra" }
     },
     {
@@ -970,7 +948,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Ellipse / hyperbola eccentricity, foci",
       estHours: 3,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-aoi",
@@ -982,7 +960,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Area: curve and line, parabola, sine",
       estHours: 2,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
 
     // ======================== MATHS — SURE SLOTS (1 each) ========================
@@ -996,7 +974,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Sure slot: corner points, max/min objective value",
       estHours: 1,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-stats",
@@ -1008,7 +986,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Sure slot: variance & standard deviation",
       estHours: 1.2,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-binomial",
@@ -1022,7 +1000,7 @@ window.EXAM_DATA = {
       trendLabel: "Collapsed: 3/paper (2023) → 1 since 2024",
       repeats: "Sure slot: general term, constant term",
       estHours: 1.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"]
+      exams: ["comedk", "aeee", "viteee", "wbjee"]
     },
     {
       id: "math-complex",
@@ -1034,7 +1012,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Sure slot: powers of i, modulus, roots",
       estHours: 2,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "High weightage Algebra" }
     },
 
@@ -1050,13 +1028,13 @@ window.EXAM_DATA = {
       trend: "vanished",
       trendLabel: "Vanished: 0 Qs in both 2026 shifts",
       repeats: "Skipped in 2026 COMEDK shifts — keep low priority",
-      warning: "Low ROI for COMEDK; still useful for WBJEE / MET / AEEE",
+      warning: "Low ROI for COMEDK; still useful for WBJEE / AEEE",
       estHours: 3.5,
-      exams: ["comedk", "aeee", "met", "viteee", "wbjee"],
+      exams: ["comedk", "aeee", "viteee", "wbjee"],
       secondaryNotes: { wbjee: "Relevant for WBJEE" }
     },
 
-    // ======================== ENGLISH & APTITUDE (AEEE / MET / VITEEE) ========================
+    // ======================== ENGLISH & APTITUDE (AEEE / VITEEE) ========================
     {
       id: "eng-grammar",
       subject: "English",
@@ -1065,9 +1043,9 @@ window.EXAM_DATA = {
       comedkQ: "Not in COMEDK",
       avgQ: 0,
       guaranteed: false,
-      repeats: "MET (10Q / 40 marks), AEEE (5Q), VITEEE (5Q)",
+      repeats: "AEEE (5Q), VITEEE (5Q)",
       estHours: 1.5,
-      exams: ["aeee", "met", "viteee"]
+      exams: ["aeee", "viteee"]
     },
     {
       id: "eng-comprehension",
@@ -1079,7 +1057,7 @@ window.EXAM_DATA = {
       guaranteed: false,
       repeats: "Synonyms, antonyms, idioms, short passages",
       estHours: 1.5,
-      exams: ["aeee", "met", "viteee"]
+      exams: ["aeee", "viteee"]
     },
     {
       id: "apt-data-interp",
@@ -1164,6 +1142,6 @@ window.EXAM_DATA = {
     "formula": { label: "Formula-Sheet / Sure 1", short: "Quick 1Q", order: 3, desc: "0–1 Q each — master via a single formula sheet" },
     "low": { label: "Low (0–2 Q)", short: "Low", order: 4, desc: "Cover naturally inside other chapters" },
     "skip": { label: "Zero / Skip (COMEDK)", short: "Skip", order: 5, desc: "Dropped/vanished in COMEDK since 2024" },
-    "extra": { label: "Other Exams Only", short: "AEEE/MET/VIT", order: 6, desc: "English & Aptitude sections for secondary exams" }
+    "extra": { label: "Other Exams Only", short: "AEEE/VIT", order: 6, desc: "English & Aptitude sections for secondary exams" }
   }
 };

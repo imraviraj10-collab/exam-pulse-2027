@@ -1,4 +1,4 @@
-const CACHE_NAME = 'exam-pulse-v1';
+const CACHE_NAME = 'exam-pulse-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,29 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  const isSameOrigin = reqUrl.origin === self.location.origin;
+  const isAppShell =
+    isSameOrigin &&
+    (event.request.mode === 'navigate' ||
+      /\.(html|js|css|webmanifest)$/i.test(reqUrl.pathname) ||
+      reqUrl.pathname.endsWith('/'));
+
+  if (isAppShell) {
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

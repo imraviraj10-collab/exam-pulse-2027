@@ -1,7 +1,7 @@
 {
   "name": "COMEDK & Engineering Exams 2027 — Countdown & Priority Tracker",
   "short_name": "Exam Pulse",
-  "description": "Always-on tablet countdown widget and smart weightage-ranked chapter checklist for COMEDK 2027, AEEE, VITEEE, MET, and WBJEE.",
+  "description": "Always-on tablet countdown widget and smart weightage-ranked chapter checklist for COMEDK 2027, AEEE, VITEEE, and WBJEE.",
   "start_url": "./index.html?view=widget",
   "scope": "./",
   "display": "standalone",
@@ -45,7 +45,7 @@
     {
       "name": "Chapter Checklist",
       "short_name": "Checklist",
-      "description": "Tick off completed chapters across all 5 exams",
+      "description": "Tick off completed chapters across all 4 exams",
       "url": "./index.html?view=chapters"
     }
   ]

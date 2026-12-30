@@ -10,6 +10,9 @@
     practicedQT: {},     // { [qtId]: true }
     customChapters: [],  // extra user-added chapters
     customDates: {},     // { [examId]: 'YYYY-MM-DD' }
+    weeklyTitle: '',     // custom label for weekly tick list (auto-generated if blank)
+    weeklyItems: [],     // [{ id, text, subject, note, done, chapterId? }]
+    weeklySeeded: false, // prevents re-seeding after user clears all items
     theme: 'light',      // 'light' | 'dark'
     view: 'widget',      // 'widget' | 'next' | 'chapters' | 'patterns'
     activeExam: 'comedk',
@@ -30,20 +33,35 @@
   let deferredInstallPrompt = null;
   let tickTimer = null;
 
+  // Transient UI state for the editable weekly widget
+  let weeklyEditMode = false;
+  let weeklyAddOpen = false;
+  let weeklyEditingId = null;
+  let weeklyPickerQuery = '';
+  let weeklyPickerSubject = 'All';
+
   // ================= Persistence =================
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...defaultState };
       const parsed = JSON.parse(raw);
+      const customDates = { ...(parsed.customDates || {}) };
+      delete customDates.met;
+      const validExamIds = new Set(DATA.exams.map((e) => e.id));
+      const activeExam = validExamIds.has(parsed.activeExam) ? parsed.activeExam : 'comedk';
       return {
         ...defaultState,
         ...parsed,
+        activeExam,
         completed: parsed.completed || {},
         revised: parsed.revised || {},
         practicedQT: parsed.practicedQT || {},
         customChapters: Array.isArray(parsed.customChapters) ? parsed.customChapters : [],
-        customDates: parsed.customDates || {},
+        customDates,
+        weeklyTitle: typeof parsed.weeklyTitle === 'string' ? parsed.weeklyTitle : '',
+        weeklyItems: Array.isArray(parsed.weeklyItems) ? parsed.weeklyItems : [],
+        weeklySeeded: Boolean(parsed.weeklySeeded),
         expandedChapters: parsed.expandedChapters || {},
         collapsedTiers: { skip: true, ...(parsed.collapsedTiers || {}) }
       };
@@ -297,6 +315,253 @@
     }
   }
 
+  // ================= Weekly Chapter Tick List =================
+  function getDefaultWeekLabel() {
+    const now = new Date();
+    const day = now.getDay(); // 0=Sun..6=Sat
+    const diffToMon = day === 0 ? -6 : 1 - day;
+    const mon = new Date(now);
+    mon.setDate(now.getDate() + diffToMon);
+    const sun = new Date(mon);
+    sun.setDate(mon.getDate() + 6);
+    const fmt = (dt) => dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    return `Week of ${fmt(mon)} – ${fmt(sun)}`;
+  }
+
+  function getWeeklyLabel() {
+    return (state.weeklyTitle || '').trim() || getDefaultWeekLabel();
+  }
+
+  function ensureWeeklySeeded() {
+    if (state.weeklySeeded || state.weeklyItems.length > 0) return;
+    const starter = getRankedRemaining('All', 'weight').slice(0, 5);
+    state.weeklyItems = starter.map((ch) => ({
+      id: `wk-${ch.id}`,
+      chapterId: ch.id,
+      text: ch.name,
+      subject: ch.subject,
+      note: ch.comedkQ && ch.comedkQ !== 'Not in COMEDK' ? (/always/i.test(ch.comedkQ) ? ch.comedkQ : `${ch.comedkQ} Q`) : '',
+      done: !!state.completed[ch.id]
+    }));
+    state.weeklySeeded = true;
+    saveState();
+  }
+
+  function isWeeklyItemDone(item) {
+    if (item.chapterId) {
+      const exists = getAllChapters().some((c) => c.id === item.chapterId);
+      if (exists) return !!state.completed[item.chapterId];
+    }
+    return !!item.done;
+  }
+
+  function toggleWeeklyItem(itemId) {
+    const item = state.weeklyItems.find((i) => i.id === itemId);
+    if (!item) return;
+    const linked = item.chapterId ? getAllChapters().find((c) => c.id === item.chapterId) : null;
+    if (linked) {
+      toggleComplete(linked.id);
+      item.done = !!state.completed[linked.id];
+      saveState();
+      return;
+    }
+    item.done = !item.done;
+    saveState();
+    toast(item.done ? `Done this week: ${item.text}` : `Unchecked: ${item.text}`);
+    renderWidgetView();
+  }
+
+  function addCustomWeeklyItem(text, subject, note) {
+    const clean = text.trim();
+    if (!clean) return;
+    state.weeklyItems.push({
+      id: 'wk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      text: clean,
+      subject: subject || 'Physics',
+      note: (note || '').trim(),
+      done: false
+    });
+    state.weeklySeeded = true;
+    saveState();
+    toast(`Added to week: ${clean}`);
+    renderWidgetView();
+  }
+
+  function toggleSyllabusChapterInWeek(chapterId) {
+    const ch = getAllChapters().find((c) => c.id === chapterId);
+    if (!ch) return;
+    const idx = state.weeklyItems.findIndex((i) => i.chapterId === chapterId);
+    if (idx >= 0) {
+      state.weeklyItems.splice(idx, 1);
+      toast(`Removed from week: ${ch.name}`);
+    } else {
+      state.weeklyItems.push({
+        id: 'wk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        chapterId: ch.id,
+        text: ch.name,
+        subject: ch.subject,
+        note: ch.comedkQ && ch.comedkQ !== 'Not in COMEDK' ? (/always/i.test(ch.comedkQ) ? ch.comedkQ : `${ch.comedkQ} Q`) : '',
+        done: !!state.completed[ch.id]
+      });
+      toast(`Added to week: ${ch.name}`);
+    }
+    state.weeklySeeded = true;
+    saveState();
+    renderWidgetView();
+    renderWeeklyPickerBody();
+  }
+
+  function autofillTopWeeklyChapters() {
+    const existingIds = new Set(state.weeklyItems.map((i) => i.chapterId).filter(Boolean));
+    const picks = getRankedRemaining('All', 'weight')
+      .filter((ch) => !existingIds.has(ch.id))
+      .slice(0, 5);
+    if (!picks.length) {
+      toast('No more uncompleted core chapters to add');
+      return;
+    }
+    picks.forEach((ch) => {
+      state.weeklyItems.push({
+        id: 'wk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        chapterId: ch.id,
+        text: ch.name,
+        subject: ch.subject,
+        note: ch.comedkQ && ch.comedkQ !== 'Not in COMEDK' ? (/always/i.test(ch.comedkQ) ? ch.comedkQ : `${ch.comedkQ} Q`) : '',
+        done: false
+      });
+    });
+    state.weeklySeeded = true;
+    saveState();
+    toast(`Added ${picks.length} top priority chapters`);
+    renderWidgetView();
+  }
+
+  function renderWeeklyWidgetCard() {
+    ensureWeeklySeeded();
+    const items = state.weeklyItems;
+    const doneCount = items.filter((i) => isWeeklyItemDone(i)).length;
+    const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+    const subjOptions = ['Physics', 'Chemistry', 'Mathematics', 'English', 'Aptitude', 'General'];
+
+    return `
+      <section class="weekly-widget-card" aria-label="Weekly Chapter Tick List">
+        <div class="weekly-head">
+          <div class="weekly-head-left">
+            <div class="weekly-title-row">
+              ${weeklyEditMode ? `
+                <input type="text" class="weekly-title-input" id="weeklyTitleInput" value="${escapeHtml(getWeeklyLabel())}" maxlength="50" aria-label="Weekly list title" />
+              ` : `
+                <h2 class="weekly-title">${escapeHtml(getWeeklyLabel())}</h2>
+              `}
+              <span class="badge badge-rising mono">${doneCount}/${items.length} done</span>
+            </div>
+            <p class="weekly-sub">Weekly chapter tick list &mdash; linked syllabus chapters sync automatically with your main tracker.</p>
+          </div>
+          <div class="weekly-head-actions">
+            <button class="btn btn-secondary btn-sm" id="weeklyPickBtn">Pick Chapters</button>
+            <button class="btn btn-primary btn-sm" id="weeklyAddToggleBtn">${weeklyAddOpen ? 'Close Add' : '+ Add Item'}</button>
+            <button class="btn ${weeklyEditMode ? 'btn-dark' : 'btn-secondary'} btn-sm" id="weeklyEditToggleBtn">${weeklyEditMode ? 'Done Editing' : 'Edit'}</button>
+          </div>
+        </div>
+
+        <div class="weekly-progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill is-done" style="width:${pct}%"></div>
+          </div>
+          <span class="weekly-progress-meta">${pct}%</span>
+        </div>
+
+        ${weeklyEditMode ? `
+          <div class="weekly-edit-toolbar">
+            <div class="weekly-toolbar-group">
+              <button class="btn btn-secondary btn-sm" id="weeklyAutofillBtn">+ Auto-fill Top 5</button>
+              <button class="btn btn-secondary btn-sm" id="weeklyResetWeekTitleBtn">Use Current Week Dates</button>
+            </div>
+            <div class="weekly-toolbar-group">
+              ${doneCount > 0 ? `<button class="btn btn-secondary btn-sm" id="weeklyClearDoneBtn">Remove Ticked (${doneCount})</button>` : ''}
+              ${items.length > 0 ? `<button class="btn btn-secondary btn-sm" id="weeklyClearAllBtn" style="color:var(--danger);border-color:var(--danger);">Clear List</button>` : ''}
+            </div>
+          </div>
+        ` : ''}
+
+        ${weeklyAddOpen ? `
+          <form class="weekly-add-form" id="weeklyAddForm">
+            <input type="text" class="weekly-input" id="weeklyNewText" placeholder="Add a chapter or weekly target (e.g., Electrostatics PYQs)" maxlength="90" required />
+            <select class="weekly-select" id="weeklyNewSubject" aria-label="Subject">
+              ${subjOptions.map((s) => `<option value="${s}">${s}</option>`).join('')}
+            </select>
+            <input type="text" class="weekly-input" id="weeklyNewNote" placeholder="Tag (e.g., Mon)" maxlength="24" aria-label="Day or note tag" />
+            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+          </form>
+        ` : ''}
+
+        ${items.length ? `
+          <div class="weekly-list">
+            ${items.map((item) => {
+              const done = isWeeklyItemDone(item);
+              const isEditing = weeklyEditingId === item.id;
+              const isSynced = !!(item.chapterId && getAllChapters().some((c) => c.id === item.chapterId));
+              if (isEditing) {
+                return `
+                  <div class="weekly-item is-editing">
+                    <form class="weekly-inline-editor" data-weekly-edit-form="${item.id}">
+                      <input type="text" class="weekly-input" name="text" value="${escapeHtml(item.text)}" maxlength="90" required aria-label="Edit item text" />
+                      <select class="weekly-select" name="subject" aria-label="Edit subject">
+                        ${subjOptions.map((s) => `<option value="${s}" ${item.subject === s ? 'selected' : ''}>${s}</option>`).join('')}
+                      </select>
+                      <input type="text" class="weekly-input" name="note" value="${escapeHtml(item.note || '')}" placeholder="Day / tag" maxlength="24" aria-label="Edit day or note tag" />
+                      <div class="weekly-editor-actions">
+                        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-weekly-cancel-edit>Cancel</button>
+                      </div>
+                    </form>
+                  </div>
+                `;
+              }
+              return `
+                <div class="weekly-item ${done ? 'is-done' : ''}">
+                  <button class="weekly-item-check ${done ? 'is-checked' : ''}" data-weekly-toggle="${item.id}" aria-label="Tick ${escapeHtml(item.text)} ${done ? 'incomplete' : 'complete'}">
+                    <span class="check-box">
+                      ${done ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ''}
+                    </span>
+                  </button>
+                  <div class="weekly-item-body">
+                    <span class="weekly-item-text">${escapeHtml(item.text)}</span>
+                    <div class="weekly-item-meta">
+                      <span class="badge badge-subj-${escapeHtml(item.subject || 'General')}">${escapeHtml(item.subject || 'General')}</span>
+                      ${item.note ? `<span class="weekly-note-pill">${escapeHtml(item.note)}</span>` : ''}
+                      ${isSynced ? `<span class="weekly-sync-dot">Synced</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="weekly-item-actions">
+                    <button class="weekly-icon-btn" data-weekly-edit="${item.id}" title="Edit item" aria-label="Edit ${escapeHtml(item.text)}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                      </svg>
+                    </button>
+                    ${weeklyEditMode ? `
+                      <button class="weekly-icon-btn is-danger" data-weekly-delete="${item.id}" title="Remove from week" aria-label="Remove ${escapeHtml(item.text)}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="18" y1="6" x2="6" y2="18"></line>
+                          <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `
+          <div class="weekly-empty">
+            No chapters in this week's list yet. Tap <strong>+ Add Item</strong> or <strong>Pick Chapters</strong> to build your weekly targets.
+          </div>
+        `}
+      </section>
+    `;
+  }
+
   // ================= Render: VIEW 1 — WIDGET / DESK STAND =================
   function renderWidgetView() {
     const container = document.getElementById('view-widget');
@@ -383,6 +648,8 @@
         </div>
       </article>
 
+      ${renderWeeklyWidgetCard()}
+
       <div class="section-label-row">
         <h2 class="section-label">Other Engineering Exams (Secondary)</h2>
         <button class="btn btn-secondary btn-sm" id="widgetEditDatesBtn">Edit Dates</button>
@@ -465,6 +732,100 @@
       switchView('patterns');
     });
     document.getElementById('widgetEditDatesBtn')?.addEventListener('click', openSetupModal);
+
+    // Weekly widget listeners
+    document.getElementById('weeklyPickBtn')?.addEventListener('click', openWeeklyPickerModal);
+    document.getElementById('weeklyAddToggleBtn')?.addEventListener('click', () => {
+      weeklyAddOpen = !weeklyAddOpen;
+      renderWidgetView();
+      if (weeklyAddOpen) document.getElementById('weeklyNewText')?.focus();
+    });
+    document.getElementById('weeklyEditToggleBtn')?.addEventListener('click', () => {
+      weeklyEditMode = !weeklyEditMode;
+      if (!weeklyEditMode) weeklyEditingId = null;
+      renderWidgetView();
+    });
+    document.getElementById('weeklyTitleInput')?.addEventListener('input', (e) => {
+      state.weeklyTitle = e.target.value;
+      saveState();
+    });
+    document.getElementById('weeklyResetWeekTitleBtn')?.addEventListener('click', () => {
+      state.weeklyTitle = '';
+      saveState();
+      toast('Reset to current week dates');
+      renderWidgetView();
+    });
+    document.getElementById('weeklyAutofillBtn')?.addEventListener('click', autofillTopWeeklyChapters);
+    document.getElementById('weeklyClearDoneBtn')?.addEventListener('click', () => {
+      const before = state.weeklyItems.length;
+      state.weeklyItems = state.weeklyItems.filter((i) => !isWeeklyItemDone(i));
+      const removed = before - state.weeklyItems.length;
+      saveState();
+      toast(`Removed ${removed} ticked ${removed === 1 ? 'item' : 'items'} from week`);
+      renderWidgetView();
+    });
+    document.getElementById('weeklyClearAllBtn')?.addEventListener('click', () => {
+      if (!confirm('Clear all items from this week\'s tick list? (Main syllabus ticks stay saved.)')) return;
+      state.weeklyItems = [];
+      state.weeklySeeded = true;
+      weeklyEditingId = null;
+      saveState();
+      toast('Weekly list cleared');
+      renderWidgetView();
+    });
+    document.getElementById('weeklyAddForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const textEl = document.getElementById('weeklyNewText');
+      const subjEl = document.getElementById('weeklyNewSubject');
+      const noteEl = document.getElementById('weeklyNewNote');
+      if (!textEl || !textEl.value.trim()) return;
+      addCustomWeeklyItem(textEl.value, subjEl?.value, noteEl?.value);
+      document.getElementById('weeklyNewText')?.focus();
+    });
+    container.querySelectorAll('[data-weekly-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleWeeklyItem(btn.dataset.weeklyToggle));
+    });
+    container.querySelectorAll('[data-weekly-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        weeklyEditingId = btn.dataset.weeklyEdit;
+        renderWidgetView();
+        container.querySelector('[data-weekly-edit-form] input[name="text"]')?.focus();
+      });
+    });
+    container.querySelectorAll('[data-weekly-cancel-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        weeklyEditingId = null;
+        renderWidgetView();
+      });
+    });
+    container.querySelectorAll('[data-weekly-edit-form]').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = form.dataset.weeklyEditForm;
+        const item = state.weeklyItems.find((i) => i.id === id);
+        if (!item) return;
+        const fd = new FormData(form);
+        const newText = String(fd.get('text') || '').trim();
+        if (!newText) return;
+        item.text = newText;
+        item.subject = String(fd.get('subject') || 'General');
+        item.note = String(fd.get('note') || '').trim();
+        weeklyEditingId = null;
+        saveState();
+        toast('Weekly item updated');
+        renderWidgetView();
+      });
+    });
+    container.querySelectorAll('[data-weekly-delete]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.weeklyDelete;
+        state.weeklyItems = state.weeklyItems.filter((i) => i.id !== id);
+        state.weeklySeeded = true;
+        saveState();
+        toast('Removed from weekly list');
+        renderWidgetView();
+      });
+    });
 
     container.querySelectorAll('[data-open-exam]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -653,7 +1014,7 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">Chapters Checklist</h1>
-          <p class="page-sub">Tick once — shared PCM progress syncs automatically across all 5 exams.</p>
+          <p class="page-sub">Tick once — shared PCM progress syncs automatically across all 4 exams.</p>
         </div>
         <button class="btn btn-dark btn-sm" id="openAddChapterBtn">+ Add Chapter</button>
       </div>
@@ -960,9 +1321,12 @@
 
   // ================= Modals: Home Screen Pin & Settings =================
   function getScriptableSnippet() {
-    const comedkDate = getExamDateStr(DATA.exams[0]);
-    const aeeeDate = getExamDateStr(DATA.exams[1]);
-    const metDate = getExamDateStr(DATA.exams[2]);
+    const comedk = DATA.exams.find((e) => e.id === 'comedk') || DATA.exams[0];
+    const aeee = DATA.exams.find((e) => e.id === 'aeee');
+    const viteee = DATA.exams.find((e) => e.id === 'viteee');
+    const comedkDate = getExamDateStr(comedk);
+    const aeeeDate = aeee ? getExamDateStr(aeee) : '';
+    const viteeeDate = viteee ? getExamDateStr(viteee) : '';
     const appUrl = window.location.href.startsWith('http')
       ? window.location.href.split('?')[0]
       : 'https://YOUR-DEPLOYED-SITE-URL';
@@ -972,7 +1336,7 @@ const APP_URL = "${appUrl}?view=chapters";
 const exams = [
   { name: "COMEDK", date: "${comedkDate}", primary: true },
   { name: "AEEE", date: "${aeeeDate}" },
-  { name: "MET", date: "${metDate}" }
+  { name: "VITEEE", date: "${viteeeDate}" }
 ];
 const daysLeft = (d) => Math.max(0, Math.ceil((new Date(d + "T09:00:00") - new Date()) / 86400000));
 let w = new ListWidget();
@@ -989,7 +1353,7 @@ let sub = w.addText("days left • Tap to tick");
 sub.font = Font.systemFont(11);
 sub.textColor = new Color("#B4B7C0");
 w.addSpacer(8);
-let row = w.addText("AEEE " + daysLeft(exams[1].date) + "d  •  MET " + daysLeft(exams[2].date) + "d");
+let row = w.addText("AEEE " + daysLeft(exams[1].date) + "d  •  VITEEE " + daysLeft(exams[2].date) + "d");
 row.font = Font.mediumMonospacedSystemFont(10);
 row.textColor = new Color("#848894");
 if (config.runsInWidget) Script.setWidget(w);
@@ -1130,10 +1494,11 @@ Script.complete();`;
     });
 
     document.getElementById('resetProgressBtn')?.addEventListener('click', () => {
-      if (!confirm('Reset all ticked chapters, revised stars, and practiced patterns?')) return;
+      if (!confirm('Reset all ticked chapters, weekly ticks, revised stars, and practiced patterns?')) return;
       state.completed = {};
       state.revised = {};
       state.practicedQT = {};
+      state.weeklyItems = state.weeklyItems.map((i) => ({ ...i, done: false }));
       saveState();
       renderCurrentView();
       toast('Progress cleared');
@@ -1151,6 +1516,90 @@ Script.complete();`;
 
   function closeAddChapterModal() {
     document.getElementById('addChapterModal').hidden = true;
+  }
+
+  function openWeeklyPickerModal() {
+    weeklyPickerQuery = '';
+    weeklyPickerSubject = 'All';
+    const modal = document.getElementById('weeklyPickerModal');
+    if (!modal) return;
+    renderWeeklyPickerBody();
+    modal.hidden = false;
+    document.getElementById('weeklyPickerSearch')?.focus();
+  }
+
+  function closeWeeklyPickerModal() {
+    const modal = document.getElementById('weeklyPickerModal');
+    if (modal) modal.hidden = true;
+  }
+
+  function renderWeeklyPickerBody() {
+    const body = document.getElementById('weeklyPickerBody');
+    if (!body) return;
+    const inWeekIds = new Set(state.weeklyItems.map((i) => i.chapterId).filter(Boolean));
+    const q = weeklyPickerQuery.trim().toLowerCase();
+    const allChapters = getAllChapters()
+      .filter((ch) => weeklyPickerSubject === 'All' || ch.subject === weeklyPickerSubject)
+      .filter((ch) => {
+        if (!q) return true;
+        return `${ch.name} ${ch.subject} ${ch.repeats || ''}`.toLowerCase().includes(q);
+      })
+      .sort((a, b) => (inWeekIds.has(b.id) ? 1 : 0) - (inWeekIds.has(a.id) ? 1 : 0) || (b.avgQ || 0) - (a.avgQ || 0));
+
+    body.innerHTML = `
+      <div class="search-box" style="max-width:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" class="search-input" id="weeklyPickerSearch" placeholder="Search syllabus chapters..." value="${escapeHtml(weeklyPickerQuery)}" />
+      </div>
+      <div class="pill-group">
+        ${['All', 'Physics', 'Chemistry', 'Mathematics', 'English', 'Aptitude'].map((s) => `
+          <button class="pill-btn ${weeklyPickerSubject === s ? 'is-active' : ''}" data-picker-subj="${s}">${s}</button>
+        `).join('')}
+      </div>
+      <div class="picker-list">
+        ${allChapters.length ? allChapters.map((ch) => {
+          const added = inWeekIds.has(ch.id);
+          const done = !!state.completed[ch.id];
+          return `
+            <button type="button" class="picker-row ${added ? 'is-added' : ''}" data-picker-ch="${ch.id}">
+              <div class="picker-row-left">
+                <span class="picker-row-title">${escapeHtml(ch.name)}</span>
+                <div class="picker-row-meta">
+                  <span class="badge badge-subj-${ch.subject}">${ch.subject}</span>
+                  ${ch.comedkQ && ch.comedkQ !== 'Not in COMEDK' ? `<span>${escapeHtml(ch.comedkQ)} Q</span>` : ''}
+                  ${done ? `<span>&middot; Already ticked</span>` : ''}
+                </div>
+              </div>
+              <span class="picker-toggle-tag">${added ? 'In Week ✓' : '+ Add'}</span>
+            </button>
+          `;
+        }).join('') : `<div class="weekly-empty">No matching chapters found.</div>`}
+      </div>
+    `;
+
+    const searchInput = document.getElementById('weeklyPickerSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        weeklyPickerQuery = e.target.value;
+        renderWeeklyPickerBody();
+        const fresh = document.getElementById('weeklyPickerSearch');
+        if (fresh) {
+          fresh.focus();
+          fresh.setSelectionRange(fresh.value.length, fresh.value.length);
+        }
+      });
+    }
+    body.querySelectorAll('[data-picker-subj]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        weeklyPickerSubject = btn.dataset.pickerSubj;
+        renderWeeklyPickerBody();
+      });
+    });
+    body.querySelectorAll('[data-picker-ch]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleSyllabusChapterInWeek(btn.dataset.pickerCh));
+    });
   }
 
   // ================= Live Countdown Ticker =================
@@ -1222,6 +1671,10 @@ Script.complete();`;
     document.getElementById('addChapterModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'addChapterModal') closeAddChapterModal();
     });
+    document.getElementById('closeWeeklyPickerBtn')?.addEventListener('click', closeWeeklyPickerModal);
+    document.getElementById('weeklyPickerModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'weeklyPickerModal') closeWeeklyPickerModal();
+    });
     document.getElementById('addChapterForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('newChapterName').value.trim();
@@ -1241,7 +1694,7 @@ Script.complete();`;
         guaranteed: false,
         repeats,
         estHours,
-        exams: ['comedk', 'aeee', 'met', 'viteee', 'wbjee'],
+        exams: ['comedk', 'aeee', 'viteee', 'wbjee'],
         isCustom: true
       };
       state.customChapters.push(newCh);
@@ -1257,6 +1710,7 @@ Script.complete();`;
       if (e.key === 'Escape') {
         closeSetupModal();
         closeAddChapterModal();
+        closeWeeklyPickerModal();
       }
     });
 
