@@ -1,5 +1,5 @@
 /**
- * RankForge 2027 — Verified Exam Dates, Syllabi & COMEDK Priority Data
+ * Zenith 2027 — Verified Exam Dates, Syllabi & COMEDK Priority Data
  * COMEDK UGET chapter weights, guaranteed slots, repeating topics, and trends
  * are transcribed directly from the user's 10 analysis slides (2023–2026 papers).
  * Secondary exams (AEEE, VITEEE, WBJEE) reflect official 2027 cycle details.

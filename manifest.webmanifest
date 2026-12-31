@@ -1,14 +1,14 @@
 {
-  "name": "RankForge 2027 — COMEDK & Engineering Exam Tracker",
-  "short_name": "RankForge",
+  "name": "Zenith 2027 — COMEDK & Engineering Exam Tracker",
+  "short_name": "Zenith",
   "description": "Always-on tablet countdown widget and smart weightage-ranked chapter checklist for COMEDK 2027, AEEE, VITEEE, and WBJEE.",
   "start_url": "./index.html?view=widget",
   "scope": "./",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#F8F3EC",
-  "theme_color": "#B84A27",
+  "background_color": "#08090B",
+  "theme_color": "#C4F135",
   "categories": ["education", "productivity"],
   "icons": [
     {

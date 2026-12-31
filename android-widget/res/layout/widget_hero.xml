@@ -5,9 +5,12 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_card_bg"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:paddingStart="13dp"
+    android:paddingTop="11dp"
+    android:paddingEnd="13dp"
+    android:paddingBottom="11dp">
 
-    <!-- Top Terracotta-Copper Accent Bar & Header -->
+    <!-- Top Electric Lime-Cyan Accent Bar & Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -15,42 +18,42 @@
         android:orientation="horizontal">
 
         <FrameLayout
-            android:layout_width="28dp"
-            android:layout_height="3.5dp"
-            android:layout_marginEnd="8dp"
+            android:layout_width="24dp"
+            android:layout_height="3dp"
+            android:layout_marginEnd="7dp"
             android:background="@drawable/accent_bar" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:letterSpacing="0.08"
-            android:text="RANKFORGE · 2027"
-            android:textColor="#E06D43"
-            android:textSize="9.5sp"
+            android:letterSpacing="0.09"
+            android:text="ZENITH · 2027"
+            android:textColor="#C4F135"
+            android:textSize="9sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/hero_date_pill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/pill_terracotta"
+            android:background="@drawable/pill_lime"
             android:fontFamily="monospace"
-            android:paddingStart="8dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="2dp"
+            android:paddingStart="7dp"
+            android:paddingTop="1.5dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="1.5dp"
             android:text="8 MAY 2027"
-            android:textColor="#F08A60"
-            android:textSize="9sp"
+            android:textColor="#C4F135"
+            android:textSize="8.5sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Primary Countdown Row -->
+    <!-- Primary Countdown (left) + Secondary Exam Chips (right) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:orientation="horizontal">
@@ -68,15 +71,15 @@
                 android:fontFamily="monospace"
                 android:includeFontPadding="false"
                 android:text="128"
-                android:textColor="#F7EFE6"
-                android:textSize="44sp"
+                android:textColor="#F4F6F8"
+                android:textSize="38sp"
                 android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginBottom="4dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginBottom="3dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -84,8 +87,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="days left"
-                    android:textColor="#CBBBA9"
-                    android:textSize="12sp"
+                    android:textColor="#AEB6C2"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -93,112 +96,188 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="monospace"
-                    android:text="COMEDK UGET"
-                    android:textColor="#968475"
-                    android:textSize="9.5sp" />
+                    android:text="COMEDK"
+                    android:textColor="#76808F"
+                    android:textSize="8.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Compact Secondary Exam Tiles -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="50dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/chip_dark"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.04"
+                    android:text="AEEE"
+                    android:textColor="#76808F"
+                    android:textSize="7.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chip_aeee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="105d"
+                    android:textColor="#F4F6F8"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="50dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/chip_dark"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.04"
+                    android:text="VITEEE"
+                    android:textColor="#76808F"
+                    android:textSize="7.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chip_viteee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="117d"
+                    android:textColor="#F4F6F8"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="50dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/chip_dark"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.04"
+                    android:text="WBJEE"
+                    android:textColor="#76808F"
+                    android:textSize="7.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chip_wbjee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="143d"
+                    android:textColor="#F4F6F8"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Secondary Exam Tiles -->
+    <!-- Full-Width Weekly Task Bar -->
     <LinearLayout
+        android:id="@+id/hero_weekly_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:orientation="horizontal">
+        android:layout_marginTop="5dp"
+        android:background="@drawable/weekly_box_bg"
+        android:orientation="vertical"
+        android:paddingStart="9dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="9dp"
+        android:paddingBottom="6dp">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/chip_dark"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.05"
-                android:text="AEEE"
-                android:textColor="#968475"
-                android:textSize="8.5sp"
+                android:layout_marginEnd="6dp"
+                android:letterSpacing="0.07"
+                android:text="WEEKLY"
+                android:textColor="#C4F135"
+                android:textSize="8sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/chip_aeee"
+                android:id="@+id/hero_weekly_next"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Electrostatics + Capacitance"
+                android:textColor="#F4F6F8"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/hero_weekly_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
                 android:fontFamily="monospace"
-                android:text="105d"
-                android:textColor="#F7EFE6"
-                android:textSize="12sp"
+                android:text="0/5"
+                android:textColor="#38BDF8"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/hero_weekly_tick_btn"
+                android:layout_width="22dp"
+                android:layout_height="19dp"
+                android:background="@drawable/tick_btn_bg"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="✓"
+                android:textColor="#08090B"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="2dp"
-            android:layout_marginEnd="2dp"
-            android:layout_weight="1"
-            android:background="@drawable/chip_dark"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:letterSpacing="0.05"
-                android:text="VITEEE"
-                android:textColor="#968475"
-                android:textSize="8.5sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/chip_viteee"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="117d"
-                android:textColor="#F7EFE6"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/chip_dark"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:letterSpacing="0.05"
-                android:text="WBJEE"
-                android:textColor="#968475"
-                android:textSize="8.5sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/chip_wbjee"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="143d"
-                android:textColor="#F7EFE6"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+        <ProgressBar
+            android:id="@+id/hero_weekly_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="5dp"
+            android:layout_marginTop="4dp"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/weekly_bar_progress" />
     </LinearLayout>
 </LinearLayout>

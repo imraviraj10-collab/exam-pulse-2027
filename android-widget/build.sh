@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-OUT_APK="$REPO_DIR/downloads/RankForgeWidget.apk"
+OUT_APK="$REPO_DIR/downloads/ZenithWidget.apk"
 
 ANDROID_SDK="${ANDROID_HOME:-/opt/android-sdk}"
 BUILD_TOOLS="$ANDROID_SDK/build-tools/35.0.0"
@@ -28,8 +28,8 @@ mkdir -p "$WORK/classes"
 javac --release 11 \
   -cp "$PLATFORM" \
   -d "$WORK/classes" \
-  "$WORK/gen/in/rankforge/widget2027/R.java" \
-  "$SCRIPT_DIR"/src/in/rankforge/widget2027/*.java
+  "$WORK/gen/in/zenith/widget2027/R.java" \
+  "$SCRIPT_DIR"/src/in/zenith/widget2027/*.java
 
 echo "[4/6] Converting bytecode to classes.dex with d8..."
 "$BUILD_TOOLS/d8" \
@@ -44,26 +44,27 @@ echo "[5/6] Aligning APK with zipalign..."
 "$BUILD_TOOLS/zipalign" -f 4 "$WORK/unaligned.apk" "$WORK/aligned.apk"
 
 echo "[6/6] Signing APK with apksigner..."
-KEYSTORE="$HOME/.android/rankforge-widget.jks"
+KEYSTORE="$HOME/.android/zenith-widget.jks"
 if [[ ! -f "$KEYSTORE" ]]; then
   mkdir -p "$HOME/.android"
   keytool -genkeypair -v \
     -keystore "$KEYSTORE" \
-    -storepass rankforge2027 \
-    -keypass rankforge2027 \
-    -alias rankforge \
+    -storepass zenith2027 \
+    -keypass zenith2027 \
+    -alias zenith \
     -keyalg RSA \
     -keysize 2048 \
     -validity 10000 \
-    -dname "CN=RankForge 2027, OU=Widgets, O=RankForge, L=India, C=IN" >/dev/null 2>&1
+    -dname "CN=Zenith 2027, OU=Widgets, O=Zenith, L=India, C=IN" >/dev/null 2>&1
 fi
 
 mkdir -p "$REPO_DIR/downloads"
 "$BUILD_TOOLS/apksigner" sign \
+  --v4-signing-enabled false \
   --ks "$KEYSTORE" \
-  --ks-pass pass:rankforge2027 \
-  --key-pass pass:rankforge2027 \
-  --ks-key-alias rankforge \
+  --ks-pass pass:zenith2027 \
+  --key-pass pass:zenith2027 \
+  --ks-key-alias zenith \
   --out "$OUT_APK" \
   "$WORK/aligned.apk"
 

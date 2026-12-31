@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>RankForge 2027 — COMEDK &amp; Engineering Entrance Tracker</title>
+  <title>Zenith 2027 — COMEDK &amp; Engineering Entrance Tracker</title>
   <meta name="description" content="Always-on tablet countdown widget and smart weightage-ranked chapter tracker for COMEDK UGET 2027, AEEE, VITEEE, and WBJEE." />
 
   <!-- PWA / Tablet Home Screen -->
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#B84A27" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#130E0C" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#08090B" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F3F5F1" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="RankForge" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zenith" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -31,14 +31,15 @@
       <div class="brand" role="button" tabindex="0" id="brandHomeBtn" aria-label="Go to widget view">
         <span class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="6" y="3.5" width="12" height="2" rx="1" fill="#E59348"></rect>
-            <path d="M5 15 L12 7.5 L19 15 L16.2 15 L12 10.5 L7.8 15 Z" fill="#E06D43"></path>
-            <path d="M7.8 18.8 L12 14.3 L16.2 18.8 L13.8 18.8 L12 16.9 L10.2 18.8 Z" fill="currentColor"></path>
-            <circle cx="12" cy="20.6" r="1.2" fill="#E06D43"></circle>
+            <circle cx="12" cy="4.4" r="1.6" fill="#C4F135"></circle>
+            <path d="M4.2 16.5 L12 7.5 L19.8 16.5 L16.8 16.5 L12 11 L7.2 16.5 Z" fill="#C4F135"></path>
+            <path d="M7.2 19.6 L12 14.3 L16.8 19.6 L14.4 19.6 L12 16.9 L9.6 19.6 Z" fill="currentColor"></path>
+            <rect x="6.5" y="21" width="11" height="1.4" rx="0.7" fill="#353C47"></rect>
+            <rect x="9.5" y="21" width="5" height="1.4" rx="0.7" fill="#C4F135"></rect>
           </svg>
         </span>
         <div class="brand-text">
-          <span class="brand-name">RankForge</span>
+          <span class="brand-name">Zenith</span>
           <span class="brand-year">2027</span>
         </div>
       </div>
@@ -51,7 +52,7 @@
       </nav>
 
       <div class="topbar-actions">
-        <a class="icon-btn icon-btn-apk" id="topbarApkBtn" href="./downloads/RankForgeWidget.apk" download="RankForgeWidget.apk" title="Download Android Home Screen Widget APK">
+        <a class="icon-btn icon-btn-apk" id="topbarApkBtn" href="./downloads/ZenithWidget.apk" download="ZenithWidget.apk" title="Download Android Home Screen Widget APK">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3v12"></path>
             <path d="m7 10 5 5 5-5"></path>
@@ -66,7 +67,7 @@
           </svg>
           <span class="btn-label-desktop">Pin &amp; Dates</span>
         </button>
-        <button class="icon-btn" id="themeToggleBtn" title="Toggle Espresso dark mode" aria-label="Toggle theme">
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Obsidian dark / light mode" aria-label="Toggle theme">
           <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -95,16 +96,17 @@
             <div class="footer-brand-row">
               <span class="brand-mark brand-mark-sm" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <rect x="6" y="3.5" width="12" height="2" rx="1" fill="#E59348"></rect>
-                  <path d="M5 15 L12 7.5 L19 15 L16.2 15 L12 10.5 L7.8 15 Z" fill="#E06D43"></path>
-                  <path d="M7.8 18.8 L12 14.3 L16.2 18.8 L13.8 18.8 L12 16.9 L10.2 18.8 Z" fill="currentColor"></path>
-                  <circle cx="12" cy="20.6" r="1.2" fill="#E06D43"></circle>
+                  <circle cx="12" cy="4.4" r="1.6" fill="#C4F135"></circle>
+                  <path d="M4.2 16.5 L12 7.5 L19.8 16.5 L16.8 16.5 L12 11 L7.2 16.5 Z" fill="#C4F135"></path>
+                  <path d="M7.2 19.6 L12 14.3 L16.8 19.6 L14.4 19.6 L12 16.9 L9.6 19.6 Z" fill="currentColor"></path>
+                  <rect x="6.5" y="21" width="11" height="1.4" rx="0.7" fill="#353C47"></rect>
+                  <rect x="9.5" y="21" width="5" height="1.4" rx="0.7" fill="#C4F135"></rect>
                 </svg>
               </span>
-              <span class="footer-brand-name">RankForge</span>
+              <span class="footer-brand-name">Zenith</span>
               <span class="brand-year">2027</span>
             </div>
-            <p class="footer-tagline">Focused countdown desk stand &amp; high-ROI chapter tracker engineered for COMEDK UGET, AEEE, VITEEE, and WBJEE.</p>
+            <p class="footer-tagline">Precision countdown desk stand &amp; high-ROI chapter tracker built for COMEDK UGET, AEEE, VITEEE, and WBJEE.</p>
           </div>
 
           <div class="footer-col">
@@ -120,7 +122,7 @@
           <div class="footer-col">
             <h3 class="footer-heading">Tools &amp; Widget</h3>
             <div class="footer-links">
-              <a class="footer-link footer-link-accent" href="./downloads/RankForgeWidget.apk" download="RankForgeWidget.apk">
+              <a class="footer-link footer-link-accent" href="./downloads/ZenithWidget.apk" download="ZenithWidget.apk">
                 Download Android Widget (.apk)
                 <span aria-hidden="true">↓</span>
               </a>
@@ -131,7 +133,7 @@
         </div>
 
         <div class="footer-bottom">
-          <span>RankForge 2027 &middot; All progress is saved locally in your browser.</span>
+          <span>Zenith 2027 &middot; All progress is saved locally in your browser.</span>
           <span class="footer-status mono"><span class="status-dot" aria-hidden="true"></span> Offline-ready PWA</span>
         </div>
       </div>
@@ -185,7 +187,7 @@
       <div class="modal-header">
         <div>
           <h2 id="setupModalTitle">Home Screen Pin &amp; Exam Dates</h2>
-          <p class="modal-subtitle">Keep RankForge always on your tablet desk, download the Android widget APK, or adjust exam dates.</p>
+          <p class="modal-subtitle">Keep Zenith always on your tablet desk, download the Android widget APK, or adjust exam dates.</p>
         </div>
         <button class="icon-btn" id="closeSetupBtn" aria-label="Close modal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

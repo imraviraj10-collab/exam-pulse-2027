@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rankforge-v5';
+const CACHE_NAME = 'zenith-v7';
 const ASSETS = [
   './',
   './index.html',

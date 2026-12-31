@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'rankforge_2027_state_v1';
-  const LEGACY_STORAGE_KEY = 'exam_pulse_2027_state_v1';
+  const STORAGE_KEY = 'zenith_2027_state_v1';
+  const LEGACY_STORAGE_KEYS = ['rankforge_2027_state_v1', 'exam_pulse_2027_state_v1'];
   const DATA = window.EXAM_DATA;
 
   const defaultState = {
@@ -14,7 +14,7 @@
     weeklyTitle: '',     // custom label for weekly tick list (auto-generated if blank)
     weeklyItems: [],     // [{ id, text, subject, note, done, chapterId? }]
     weeklySeeded: false, // prevents re-seeding after user clears all items
-    theme: 'light',      // 'light' | 'dark'
+    theme: 'dark',       // 'dark' (Obsidian default) | 'light'
     view: 'widget',      // 'widget' | 'next' | 'chapters' | 'patterns'
     activeExam: 'comedk',
     chapterSubject: 'All',
@@ -44,7 +44,8 @@
   // ================= Persistence =================
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY)
+        || LEGACY_STORAGE_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
       if (!raw) return { ...defaultState };
       const parsed = JSON.parse(raw);
       const customDates = { ...(parsed.customDates || {}) };
@@ -1322,41 +1323,71 @@
 
   // ================= Modals: Home Screen Pin & Settings =================
   function getScriptableSnippet() {
+    ensureWeeklySeeded();
     const comedk = DATA.exams.find((e) => e.id === 'comedk') || DATA.exams[0];
     const aeee = DATA.exams.find((e) => e.id === 'aeee');
     const viteee = DATA.exams.find((e) => e.id === 'viteee');
     const comedkDate = getExamDateStr(comedk);
     const aeeeDate = aeee ? getExamDateStr(aeee) : '';
     const viteeeDate = viteee ? getExamDateStr(viteee) : '';
+    const wkTotal = state.weeklyItems.length;
+    const wkDone = state.weeklyItems.filter((i) => isWeeklyItemDone(i)).length;
+    const wkPct = wkTotal ? Math.round((wkDone / wkTotal) * 100) : 0;
     const appUrl = window.location.href.startsWith('http')
       ? window.location.href.split('?')[0]
       : 'https://YOUR-DEPLOYED-SITE-URL';
 
     return `// Paste into the free "Scriptable" app on iPadOS for a live Home Screen widget!
-const APP_URL = "${appUrl}?view=chapters";
+const APP_URL = "${appUrl}?view=widget";
 const exams = [
   { name: "COMEDK", date: "${comedkDate}", primary: true },
   { name: "AEEE", date: "${aeeeDate}" },
   { name: "VITEEE", date: "${viteeeDate}" }
 ];
+const weekly = { done: ${wkDone}, total: ${wkTotal}, pct: ${wkPct} };
 const daysLeft = (d) => Math.max(0, Math.ceil((new Date(d + "T09:00:00") - new Date()) / 86400000));
 let w = new ListWidget();
-w.backgroundColor = new Color("#1A1411");
-w.setPadding(14, 16, 14, 16);
+w.backgroundColor = new Color("#0C0E12");
+w.setPadding(12, 14, 12, 14);
 w.url = APP_URL;
-let title = w.addText("COMEDK 2027 · RANKFORGE");
-title.font = Font.boldSystemFont(10);
-title.textColor = new Color("#E06D43");
+let title = w.addText("COMEDK 2027 · ZENITH");
+title.font = Font.boldSystemFont(9.5);
+title.textColor = new Color("#C4F135");
 let num = w.addText(daysLeft(exams[0].date) + "");
-num.font = Font.boldMonospacedSystemFont(40);
-num.textColor = new Color("#F7EFE6");
+num.font = Font.boldMonospacedSystemFont(36);
+num.textColor = new Color("#F4F6F8");
 let sub = w.addText("days left • Tap to tick");
-sub.font = Font.systemFont(11);
-sub.textColor = new Color("#CBBBA9");
-w.addSpacer(8);
+sub.font = Font.systemFont(10.5);
+sub.textColor = new Color("#AEB6C2");
+w.addSpacer(6);
+let wkRow = w.addStack();
+wkRow.layoutHorizontally();
+let wkLbl = wkRow.addText("WEEKLY");
+wkLbl.font = Font.boldSystemFont(8.5);
+wkLbl.textColor = new Color("#C4F135");
+wkRow.addSpacer();
+let wkCnt = wkRow.addText(weekly.done + "/" + weekly.total + " • " + weekly.pct + "%");
+wkCnt.font = Font.boldMonospacedSystemFont(8.5);
+wkCnt.textColor = new Color(weekly.total > 0 && weekly.done === weekly.total ? "#4ADE80" : "#38BDF8");
+w.addSpacer(3);
+let bar = new DrawContext();
+bar.size = new Size(140, 6);
+bar.opaque = false;
+bar.setFillColor(new Color("#232830"));
+let track = new Path(); track.addRoundedRect(new Rect(0, 0, 140, 6), 3, 3);
+bar.addPath(track); bar.fillPath();
+let fillW = Math.round(140 * (weekly.pct / 100));
+if (fillW > 0) {
+  bar.setFillColor(new Color(weekly.total > 0 && weekly.done === weekly.total ? "#4ADE80" : "#C4F135"));
+  let fill = new Path(); fill.addRoundedRect(new Rect(0, 0, Math.max(6, fillW), 6), 3, 3);
+  bar.addPath(fill); bar.fillPath();
+}
+let img = w.addImage(bar.getImage());
+img.imageSize = new Size(132, 6);
+w.addSpacer(6);
 let row = w.addText("AEEE " + daysLeft(exams[1].date) + "d  •  VITEEE " + daysLeft(exams[2].date) + "d");
-row.font = Font.mediumMonospacedSystemFont(10);
-row.textColor = new Color("#968475");
+row.font = Font.mediumMonospacedSystemFont(9);
+row.textColor = new Color("#76808F");
 if (config.runsInWidget) Script.setWidget(w);
 else await w.presentSmall();
 Script.complete();`;
@@ -1367,7 +1398,7 @@ Script.complete();`;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `rankforge-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `zenith-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     toast('Backup downloaded');
@@ -1381,14 +1412,14 @@ Script.complete();`;
       android: `
         <div class="apk-download-card">
           <div>
-            <strong>RankForge Widget APK</strong>
-            <p class="apk-meta">Native Android home screen widget (Hero 4&times;2 &amp; Compact 2&times;2) &middot; Zero permissions</p>
+            <strong>Zenith Widget APK</strong>
+            <p class="apk-meta">Native Android home screen widget (Hero 4&times;2 &amp; Compact 2&times;2) with weekly task bar &middot; Zero permissions</p>
           </div>
-          <a class="btn btn-primary btn-sm" href="./downloads/RankForgeWidget.apk" download="RankForgeWidget.apk">Download .apk ↓</a>
+          <a class="btn btn-primary btn-sm" href="./downloads/ZenithWidget.apk" download="ZenithWidget.apk">Download .apk ↓</a>
         </div>
         <ol>
-          <li>Tap <strong>Download .apk</strong> above and install <strong>RankForge</strong> on your Android phone or tablet (allow unknown sources once if prompted).</li>
-          <li>Long-press an empty spot on your home screen → <strong>Widgets</strong> → find <strong>RankForge</strong>.</li>
+          <li>Tap <strong>Download .apk</strong> above and install <strong>Zenith</strong> on your Android phone or tablet (allow unknown sources once if prompted).</li>
+          <li>Long-press an empty spot on your home screen → <strong>Widgets</strong> → find <strong>Zenith</strong>.</li>
           <li>Drag either the <strong>Hero (4&times;2)</strong> or <strong>Compact (2&times;2)</strong> live countdown widget onto your screen!</li>
           <li>Want the full tracker as an app icon? In Chrome tap <strong>⋮ Menu → Install app / Add to Home screen</strong>.</li>
         </ol>
@@ -1405,7 +1436,7 @@ Script.complete();`;
       `,
       deploy: `
         <ol>
-          <li>RankForge is already hosted on GitHub Pages — open <strong>imraviraj10-collab.github.io/exam-pulse-2027</strong> on any phone or tablet.</li>
+          <li>Zenith is already hosted on GitHub Pages — open <strong>imraviraj10-collab.github.io/exam-pulse-2027</strong> on any phone or tablet.</li>
           <li>Bookmarking or installing stores all ticked chapters locally on each device (no login needed).</li>
           <li>Use <strong>Export JSON Backup</strong> below anytime to move progress between your phone, tablet, and laptop.</li>
         </ol>
@@ -1414,7 +1445,7 @@ Script.complete();`;
 
     body.innerHTML = `
       <div class="settings-group">
-        <h3>1. Put RankForge on Your Phone / Tablet</h3>
+        <h3>1. Put Zenith on Your Phone / Tablet</h3>
         <div class="guide-tabs">
           <button class="pill-btn ${state.guidePlatform === 'android' ? 'is-active' : ''}" data-guide="android">Android Widget</button>
           <button class="pill-btn ${state.guidePlatform === 'ipad' ? 'is-active' : ''}" data-guide="ipad">iPadOS</button>

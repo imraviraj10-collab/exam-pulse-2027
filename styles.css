@@ -1,56 +1,58 @@
 /* =====================================================================
-   RankForge 2027 — Espresso & Terracotta Editorial Design System
-   Warm Linen Paper light default + Smoked Espresso Desk Stand dark mode
+   Zenith 2027 — Obsidian & Electric Lime Design System
+   Carbon Obsidian dark default + Alabaster Volt Studio light mode
    ===================================================================== */
 
 :root {
   color-scheme: light;
-  --bg: #F8F3EC;
-  --bg-subtle: #EFE7DB;
-  --surface: #FFFDF9;
+  --bg: #F3F5F1;
+  --bg-subtle: #E6EBE2;
+  --surface: #FFFFFF;
   --surface-raised: #FFFFFF;
-  --surface-tint: #F5EEE4;
-  --border: #E5DACB;
-  --border-strong: #CFC0AB;
+  --surface-tint: #EEF2EB;
+  --border: #D8E0D4;
+  --border-strong: #BCC8B6;
 
-  --text: #211915;
-  --text-secondary: #594A40;
-  --text-muted: #827063;
+  --text: #0C0F0E;
+  --text-secondary: #3E4844;
+  --text-muted: #65706B;
 
-  --accent: #B84A27;
-  --accent-hover: #9B3C1E;
-  --accent-soft: #FAECE5;
-  --accent-text: #A53F1F;
-  --accent-2: #C87A2B;
+  --accent: #B7EE1E;
+  --accent-hover: #A6DC14;
+  --accent-ink: #0A0C0B;
+  --accent-soft: #ECF8CC;
+  --accent-text: #3B6300;
+  --accent-2: #0284C7;
 
-  --done: #2B6E52;
-  --done-soft: #E7F3ED;
-  --danger: #A82A2A;
-  --danger-soft: #FCEBEB;
-  --amber: #A15E14;
-  --amber-soft: #FDF2E2;
+  --done: #16A34A;
+  --done-ink: #FFFFFF;
+  --done-soft: #E3F7EA;
+  --danger: #E11D48;
+  --danger-soft: #FFE8EE;
+  --amber: #CA8A04;
+  --amber-soft: #FEF6D8;
 
-  --phy: #2D5678;
-  --phy-soft: #EBF2F7;
-  --chem: #A15E14;
-  --chem-soft: #FDF2E2;
-  --math: #B84A27;
-  --math-soft: #FAECE5;
-  --eng: #8A3448;
-  --eng-soft: #F9ECEF;
-  --apt: #524B46;
-  --apt-soft: #EFECE8;
+  --phy: #0369A1;
+  --phy-soft: #E0F2FE;
+  --chem: #A16207;
+  --chem-soft: #FEF3C7;
+  --math: #3F6212;
+  --math-soft: #ECFCCB;
+  --eng: #BE123C;
+  --eng-soft: #FFE4E6;
+  --apt: #334155;
+  --apt-soft: #E2E8F0;
 
-  --shadow-sm: 0 1px 2px rgba(33, 25, 21, 0.05), 0 1px 1px rgba(33, 25, 21, 0.03);
-  --shadow-md: 0 10px 28px -10px rgba(33, 25, 21, 0.11), 0 2px 6px rgba(33, 25, 21, 0.04);
-  --shadow-lg: 0 24px 56px -14px rgba(33, 25, 21, 0.18);
+  --shadow-sm: 0 1px 2px rgba(10, 12, 11, 0.06), 0 1px 1px rgba(10, 12, 11, 0.03);
+  --shadow-md: 0 12px 30px -10px rgba(10, 12, 11, 0.12), 0 2px 6px rgba(10, 12, 11, 0.04);
+  --shadow-lg: 0 26px 60px -14px rgba(10, 12, 11, 0.2);
 
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -60,45 +62,47 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #130E0C;
-  --bg-subtle: #1C1512;
-  --surface: #1A1411;
-  --surface-raised: #241B17;
-  --surface-tint: #17110E;
-  --border: #2E231E;
-  --border-strong: #45342B;
+  --bg: #08090B;
+  --bg-subtle: #111317;
+  --surface: #13161B;
+  --surface-raised: #1A1E25;
+  --surface-tint: #0E1014;
+  --border: #232830;
+  --border-strong: #353C47;
 
-  --text: #F7EFE6;
-  --text-secondary: #CBBBA9;
-  --text-muted: #968475;
+  --text: #F4F6F8;
+  --text-secondary: #AEB6C2;
+  --text-muted: #76808F;
 
-  --accent: #E06D43;
-  --accent-hover: #EC835B;
-  --accent-soft: rgba(224, 109, 67, 0.14);
-  --accent-text: #F08A60;
-  --accent-2: #E5A24C;
+  --accent: #C4F135;
+  --accent-hover: #D4FF4A;
+  --accent-ink: #08090B;
+  --accent-soft: rgba(196, 241, 53, 0.12);
+  --accent-text: #C4F135;
+  --accent-2: #38BDF8;
 
-  --done: #4CA97D;
-  --done-soft: rgba(76, 169, 125, 0.14);
-  --danger: #E26B5B;
-  --danger-soft: rgba(226, 107, 91, 0.14);
-  --amber: #E5A24C;
-  --amber-soft: rgba(229, 162, 76, 0.14);
+  --done: #4ADE80;
+  --done-ink: #08090B;
+  --done-soft: rgba(74, 222, 128, 0.13);
+  --danger: #FB7185;
+  --danger-soft: rgba(251, 113, 133, 0.13);
+  --amber: #FACC15;
+  --amber-soft: rgba(250, 204, 21, 0.13);
 
-  --phy: #7BB2DA;
-  --phy-soft: rgba(123, 178, 218, 0.14);
-  --chem: #E5A24C;
-  --chem-soft: rgba(229, 162, 76, 0.14);
-  --math: #F08A60;
-  --math-soft: rgba(224, 109, 67, 0.14);
-  --eng: #DE8599;
-  --eng-soft: rgba(222, 133, 153, 0.14);
-  --apt: #CBC0B6;
-  --apt-soft: rgba(203, 192, 182, 0.12);
+  --phy: #38BDF8;
+  --phy-soft: rgba(56, 189, 248, 0.13);
+  --chem: #FACC15;
+  --chem-soft: rgba(250, 204, 21, 0.13);
+  --math: #C4F135;
+  --math-soft: rgba(196, 241, 53, 0.12);
+  --eng: #FB7185;
+  --eng-soft: rgba(251, 113, 133, 0.13);
+  --apt: #CBD5E1;
+  --apt-soft: rgba(203, 213, 225, 0.11);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.42);
-  --shadow-md: 0 12px 30px -10px rgba(0, 0, 0, 0.56);
-  --shadow-lg: 0 28px 64px -14px rgba(0, 0, 0, 0.72);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.52);
+  --shadow-md: 0 14px 34px -10px rgba(0, 0, 0, 0.68);
+  --shadow-lg: 0 30px 70px -14px rgba(0, 0, 0, 0.84);
 }
 
 *, *::before, *::after {
@@ -189,9 +193,9 @@ a:focus-visible {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #211915;
-  color: #F7EFE6;
-  border: 1px solid #45342B;
+  background: #101216;
+  color: #F4F6F8;
+  border: 1px solid #2A303A;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -295,7 +299,7 @@ a:focus-visible {
 .icon-btn-apk:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 
 .icon-sun { display: none; }
@@ -334,7 +338,7 @@ a:focus-visible {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
-  box-shadow: 0 -6px 24px -12px rgba(33, 25, 21, 0.14);
+  box-shadow: 0 -6px 24px -12px rgba(8, 9, 11, 0.16);
   grid-template-columns: repeat(4, 1fr);
 }
 
@@ -417,7 +421,7 @@ a:focus-visible {
 
 .btn-primary {
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 
 .btn-primary:hover {
@@ -536,7 +540,7 @@ a:focus-visible {
 .pill-btn.is-primary-exam.is-active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 
 /* Progress Bars */
@@ -556,7 +560,7 @@ a:focus-visible {
 }
 
 .progress-fill.is-done {
-  background: var(--done);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--done) 100%);
 }
 
 /* ================= VIEW 1: WIDGET / DESK STAND ================= */
@@ -1269,7 +1273,7 @@ body.is-desk-mode .countdown-big {
   background: var(--surface);
   display: grid;
   place-items: center;
-  color: #FFFFFF;
+  color: var(--done-ink);
   transition: all 0.14s ease;
 }
 
@@ -2024,7 +2028,7 @@ body.is-desk-mode .countdown-big {
 .picker-row.is-added .picker-toggle-tag {
   background: var(--done);
   border-color: var(--done);
-  color: #FFFFFF;
+  color: var(--done-ink);
 }
 
 /* ================= APK Download Card (Setup Modal) ================= */
